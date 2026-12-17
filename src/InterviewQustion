@@ -1,0 +1,53 @@
+
+System.out.println("------------print all data-------------");
+System.out.println("------------print all data using forEach loop-------------");
+System.out.println("------------print all data  removing duplicates-------------");
+System.out.println("------------Find max fees-------------");
+System.out.println("------------Find min fees-------------");
+System.out.println("-------------. Sum of fees department-wise -------------");
+System.out.println("-------------. Average fees department-wise -------------");
+System.out.println("-------------. List all student names department-wise -------------");
+System.out.println("-------------. Find total salary department-wise -------------");
+System.out.println("-------------. Find average salary department-wise-------------");
+System.out.println("-------------. Find department having maximum students-------------");
+System.out.println("-------------Find student fees as per condition------------");
+System.out.println("-------------Find student average fees -------------");
+System.out.println("-------------Find student   average fees -------------");
+System.out.println("-------------Find student   average fees in each department-------------");
+System.out.println("-------------Find student   max fees  in each department -------------");
+System.out.println("-------------sort student  fees -------------------");
+System.out.println("-------------sort student  fees  then age -------------------");
+System.out.println("----------------------- find top two highest salary  --------------------");
+System.out.println("----------------------- find lowest second salary  --------------------");
+System.out.println("----------------------- print the details ,whome age > then 18 --------------------");
+System.out.println("----------------------- Saparate the high or low  salary based on avg salary --------------------");
+System.out.println("----------------------based on avg Age  --------------------");
+System.out.println("----------------------based on avg salary  --------------------");
+System.out.println("----------------------- Saparate  details based on condition --------------------");
+System.out.println("----------------------grouping  department by there name --------------------");
+System.out.println("----------------------grouping  by there age --------------------");
+System.out.println("----------------------Find by number index Details--------------------");
+System.out.println("----------------------Find by any index Female  Details--------------------");
+System.out.println("----------------------Find by Name  Female  Details--------------------");
+System.out.println("----------------------how many male & Female --------------------");
+System.out.println("----------------------Get ID users--------------------");
+ System.out.println("----------------------ID users--------------------");
+
+
+  Parallel Stream coding questions
+
+  System.out.println("----------------------Find sum of numbers using parallelStream-------------------");
+  System.out.println("----------------------Count how many even numbers using parallelStream------------------");
+  System.out.println("----------------------Convert list of strings to uppercase using parallelStream-------------------");
+  System.out.println("----------------------Find maximum number using parallelStream-------------------");
+  System.out.println("----------------------Print thread names used by parallelStream-------------------");
+  System.out.println("----------------------Remove duplicates using parallelStream-------------------");
+
+example of reduce
+public class SumOfSqaureOfAllOddNumber {
+    public static void main(String[] args) {
+        List<Integer>list= Arrays.asList(2,7,4,3,5,9,6);
+        int sum = list.stream()
+                .filter(num -> num % 2 != 0) // filter odd number
+                .map(i -> i * i)   // square all odd
+                .reduce(0,Integer::sum);

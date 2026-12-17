@@ -1,0 +1,116 @@
+Functional Interface ->
+
+in Java is an interface that contains only one abstract method.
+It contains multiple default and static methods .
+Functional interfaces are primarily used with lambda expressions .
+@FunctionalInterface annotation helps the compiler check that the interface has exactly one abstract method.
+If you try to add more than one abstract method to an interface marked with  @FunctionalInterface,  the compiler will give an error.
+
+*****@FunctionalInterface annotation is optional it's just validate at the compiler
+that the interface has exactly one abstract method.
+
+Adding default and static methods is allowed in a functional interface because they are concrete (defined) methods and not abstract.
+
+Concrete (defined) methods =are those methods that have a body or  method body, Concrete methods are methods in Java that are fully defined
+                            These methods perform their tasks directly and do not need to be redefined in another class or interface.
+
+
+Predicate, Function, Supplier, and Consumer are predefined functional interfaces provided by Java.
+Example ***********
+Predicate ::It is mainly used for filtering or checking conditions.
+ Function :: Convert a name to uppercase.
+
+ Function<String, String> f = name -> name.toUpperCase();
+ f.apply("manju");  // MANJU
+
+Consumer :: Print a value.
+
+ Consumer<String> c = name -> System.out.println(name);
+ c.accept("Manju");
+
+Supplier :: Generate/get a value.
+
+Supplier<String> s = () -> "Hello";
+s.get();  // Hello
+
+Supplier → takes nothing, returns something ✅
+Consumer → takes something, returns nothing ✅
+example ->
+
+   @FunctionalInterface
+   interface Sum {
+       int add(int a, int b);
+   }
+public class Main {
+    public static void main(String[] args) {
+        Sum s = (a, b) -> a + b;
+        System.out.println(s.add(10, 20)); // Output: 30
+    }
+}
+
+📌 Built-in functional interfaces (Predicate, Consumer, Supplier, Function)
+
+📌 Purpose: takes an input and returns boolean
+
+Predicate<Integer> isEven = n -> n % 2 == 0;
+System.out.println(isEven.test(10)); // true
+
+🔹 2. Consumer<T>
+📌 Purpose: takes input and returns nothing
+
+Consumer<String> print = s -> System.out.println(s);
+print.accept("Hello Consumer!"); // Output printed
+
+🔹 3. Supplier<T>
+📌 Purpose: takes no input and returns value
+
+Supplier<Double> randomValue = () -> Math.random();
+System.out.println(randomValue.get());
+
+🔹 4. Function<T, R>
+📌 Purpose: takes input T and returns output R
+
+Function<String, Integer> lengthFunc = s -> s.length();
+System.out.println(lengthFunc.apply("Java")); // 4
+
+apply() is the method of the Function<T,R> interface.
+📌 We use apply() to execute the lambda and get the result.
+
+
+📌 Interview One-Liner
+
+Optional helps avoid NullPointerException by
+forcing explicit handling of null and providing safe methods like map(), orElse(),orElseThrow() , ifPresent().
+
+String city = Optional.ofNullable(person)
+        .map(Person::getAddress)
+        .map(Address::getCity)
+        .orElse("Unknown");
+
+  📌📌 Lambda expression
+
+    Anonymous function
+    No name
+    Used with functional interface
+    Used with Collections / Stream API
+
+
+
+ List<List<String>> ist = Arrays.asList(
+                Arrays.asList("A","B"),
+                Arrays.asList("D","E")
+        ) ;
+
+        System.out.println("_________ Example of flatMap_________________");
+
+        List<String> list = ist.stream().flatMap(List::stream).toList();
+
+        System.out.println(list);
+
+        System.out.println("_________ Example of Map_________________");
+
+        String mpp = ist.stream().map(x -> x.toString().toLowerCase()).collect(Collectors.joining(","));
+
+        System.out.println(mpp);
+
+

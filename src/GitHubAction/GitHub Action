@@ -1,0 +1,14 @@
+GitHub Actions is an automation platform built into GitHub.
+It automatically performs tasks whenever an event occurs in a repository,
+such as pushing code, creating a pull request, or merging code.
+
+For example, it can:
+- Install dependencies.
+- Run test cases.
+- Check code quality.
+- Create a production build.
+- Deploy an application.
+- Send notifications.
+
+Keywords to remember: Automation, Workflow, Events, CI/CD, Build, Test, Deployment.
+

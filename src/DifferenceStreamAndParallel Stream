@@ -1,0 +1,65 @@
+⭐ What is Stream in Java?
+
+✅ 1. Stream (Concept
+
+** Meaning: A Stream is a sequence of data (elements) that you want to process.
+** It is just the data flow, like a pipeline of elements.
+
+
+⭐  What is Stream API?
+
+** Stream API is process of  collection data in a functional, declarative, and efficient way. Easy data transformation
+** It helps perform operations using methods like filtering, mapping, sorting, and reducing   without writing long loops or extra code.
+** It does not store data, but provides a pipeline to process data.
+
+Stream API is the set of classes, methods and operations used to create and process Streams.
+It provides map(), filter(), sorted(), collect() etc.
+
+⭐ example :->
+List<Integer> list = List.of(1,2,3,4,5);
+
+Stream<Integer> stream = list.stream();  // ← This is Stream (data)
+
+stream.filter(n -> n % 2 == 0)            // ← This is Stream API (methods)
+      .map(n -> n * 2)
+      .forEach(System.out::println);
+
+   ⭐ Stream vs Parallel Stream
+
+
+   stream()	                              parallelStream()
+   Usually one thread	                    Multiple threads
+   Sequential execution                    	Concurrent execution
+
+  ✅ 1. stream() — Sequential Stream
+
+  Keywords:
+
+Sequential processing (one by one)/One by one processing
+Uses single thread (main thread)
+Maintains order
+Best for small data and simple tasks
+Low overhead
+
+
+ Simple Meaning:
+  👉 Processes elements one after another in main thread.
+
+
+  ✅ 2. parallelStream() — Parallel Stream
+
+Keywords:
+
+Parallel processing (many at the same time)
+Uses multiple threads (ForkJoinPool)
+Order not guaranteed
+Best for large data and heavy tasks
+High overhead
+
+Simple Meaning:
+  👉 Splits data and processes multiple elements at same time using multiple threads.
+
+Difference between isPresent() and ifPresent()
+
+isPresent() -> checks value , return type is boolean ;
+ifPresent() -> performs action , return type is void  ;

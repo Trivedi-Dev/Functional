@@ -1,0 +1,120 @@
+System.out.println("-- find first array ---");
+System.out.println("-- find second array---");
+System.out.println("-- find any array---");
+
+
+
+System.out.println("--------Counting value--------");
+System.out.println("--------Counting String--------");
+
+ // count
+
+ System.out.println("--------Counting value--------");
+ System.out.println("--------Counting String--------");
+
+  // Anymatch
+
+  System.out.println("-------Any match in array--------");
+  System.out.println("-------Any match in String--------");
+
+// All Match
+   System.out.println("-------All match in array--------");
+   System.out.println("-------All match in String--------");
+
+    // Non Match
+
+           System.out.println("-------Non match in array--------");
+           System.out.println("-------Non match in String--------");
+
+// Min
+           System.out.println("---------Min in array-----------");
+           System.out.println("---------Min in String-----------");
+/ Max
+           System.out.println("---------Max in array-----------");
+           System.out.println("---------Max in String-----------");
+
+✅ what is Optional ?
+👉  “Optional is a container object in Java that may or may not contain a value.
+    It is mainly used to avoid NullPointerException and handle missing values in a more readable and safe way.
+     Instead of returning null, we return Optional.
+    It provides methods like isPresent(), ifPresent(), orElse(), and orElseThrow() to handle values safely.”
+
+  👉   isPresent() -> checks value , return type is boolean ;
+  👉   ifPresent() -> performs action , return type is void  ;
+
+✅ Terminal Operation
+
+ Produce a result or side-effect, Terminal operations are the last step in a stream pipeline .
+  One-time use (stream cannot be reused)
+  ends the stream → triggers execution
+
+
+           | Terminal Operation | Keyword      | Meaning               |
+           | ------------------ | ------------ | --------------------- |
+           | forEach            | loop         | do action             |
+           | forEachOrdered     | ordered loop | maintain order        |
+           | collect            | convert      | stream → list/set/map |
+           | reduce             | combine      | sum/max/min           |
+           | toArray            | array        | convert to array      |
+           | count              | how many     | number of elements    |
+           | min                | smallest     | find min              |
+           | max                | largest      | find max              |
+           | anyMatch           | any true?    | at least one          |
+           | allMatch           | all true?    | everyone matches      |
+           | noneMatch          | none true?   | nobody matches        |
+           | findFirst          | first        | first element         |
+           | findAny            | any          | random element        |
+           | iterator           | get iterator | return iterator       |
+
+   reduce example ->
+   reduce() is used to combine the stream elements into a single result using an accumulator function.
+
+   forEach() is a terminal operation used to iterate elements in a collection or stream
+   using a lambda expression or method reference.
+
+✅✅✅✅A method reference is a shorthand way of writing a lambda expression to call an existing method.✅✅✅
+
+“Lambda expression is an anonymous function introduced in Java 8. In my project,
+I used lambda expressions mainly used with Streams for operations like filtering and sorting invoice or payment data.”
+
+
+✅ Intermediate Operations
+
+** Return a new stream after transformation
+** Can be chained multiple times
+** lazy (does not run immediately)
+
+"flatMap() converts each element into a stream and then flattens all those streams into a single stream."
+  filter → select
+ 👉 map() is used to change/convert each element of the stream.
+     It transforms the data from one form to another.like example Convert names to uppercase ,Convert number → square
+sorted → reorder
+distinct → remove dups
+limit → take few
+skip → ignore few
+flatMap → flatten / nested lists/streams
+peek → debug
+mapToInt/Long/Double → convert to primitive stream
+takeWhile/dropWhile → condition-based slicing
+👉 mapToObj()
+to convert them into: convert a primitive stream to object stream
+Characters ,Strings ,Wrapper classes (Integer, Double, etc.) ,Custom objects
+
+stream is Lazy It does not execute anything
+        // until you use a terminal operation.
+
+
+| Concept        | **Lazy Evaluation**                                               | **Eager Evaluation**                                               |
+| -------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------ |
+| **Definition** | Operations are not executed until a terminal operation is called. | Operations are executed immediately.                               |
+| **Applies to** | **Intermediate operations** (like `map()`, `filter()`)            | **Terminal operations** (like `forEach()`, `collect()`, `count()`) |
+| **Efficiency** | Efficient because unnecessary computations are avoided.           | Can be less efficient because it processes immediately.            |
+| **Execution**  | Deferred until terminal operation.                                | Runs as soon as it’s encountered.
+                                |
+"In Java Streams, intermediate operations like filter() and map() are lazy, meaning they’re not evaluated until
+ a terminal operation like collect() or forEach() is called. This makes streams efficient by avoiding unnecessary
+ computation."
+
+
+
+

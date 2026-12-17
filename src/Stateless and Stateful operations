@@ -1,0 +1,43 @@
+//Sanju@1994 passnetBNK
+
+Interview answer ⭐
+
+Enum is a special Java type used to represent a fixed set of predefined constants.
+We use it to restrict a variable to valid values and improve type safety and readability.
+
+Why do we use enum?
+
+We use enum when a variable should have only a predefined set of values.
+
+For example: String status = "APPROVED";
+
+1. Stateless Operations
+
+These operations process each element independently and do not need information about other elements.
+
+Examples:
+
+filter() is stateless because it processes each element independently.
+map()
+flatMap()
+mapToObj()
+peek()
+
+2. Stateful Operations
+
+These operations need information about other elements before producing the result.
+
+Examples:
+
+sorted()
+distinct()
+limit()
+skip()
+
+Distinct() must remember previously seen elements.
+sorted() must see all elements before sorting.
+
+Terminal operations: collect(), count(), reduce(), forEach(), findFirst(), anyMatch() etc.
+so they are not categorized as stateful or stateless intermediate operations.
+
+

@@ -1,0 +1,506 @@
+1️⃣ Method Overloading (null ambiguity)
+class Test {
+
+    void show(String s) {
+        System.out.println("String");
+    }
+
+    void show(Integer i) {
+        System.out.println("Integer");
+    }
+
+
+    public static void main(String[] args) {
+        Test t = new Test();
+        t.show(null);
+    }
+}
+
+null can match both String and Integer because both are reference types (objects).
+The compiler cannot decide which method to call, so it throws ambiguity error.
+
+Yes ✅ you can pass parameters like 5 or "Ram",
+and then the compiler will clearly know which method to call, so no ambiguity occurs.
+          t.show("Ram");
+           t.show(5);
+
+2️⃣ String vs Object
+class Test {
+
+    void show(Object o) {
+        System.out.println("Object");
+    }
+
+    void show(String s) {
+        System.out.println("String");
+    }
+
+    public static void main(String[] args) {
+        Test t = new Test();
+        t.show(null);
+    }
+}  👉 Output:  String
+🔹 Why? null can match both: Object , String
+👉 But Java chooses the most specific method
+String is a child of Object
+So show(String) is more specific than show(Object)
+
+⭐ we resolve passing parameter ->  use 👉 Type casting changes the reference type, which changes method selection in overloading.
+t.show(null);                 // calls show(String) (more specific)
+t.show((Object) null);        // calls show(Object)
+t.show((String) null);        // calls show(String)
+t.show("Sita") → exact match → show(String)
+t.show((Object)"Ram") → forced to Object → show(Object)
+
+3️⃣ Overloading int and long
+class Test {
+
+    void show(int i) {
+        System.out.println("int");
+    }
+
+    void show(long l) {
+        System.out.println("long");
+    }
+
+    public static void main(String[] args) {
+        Test t = new Test();
+        t.show(10);
+    }
+}
+ ⭐ So show(long) is not used. but if we use t.show(10L); then it will be   long
+The output is int because 10 is an int literal and Java always prefers the exact match method in method overloading.
+Yes, we can pass values like 123 and 346821. By default numbers are int,
+so show(int) is called. If we want to call the long method we must pass 346821L.
+
+4️⃣ Autoboxing
+class Test {
+
+    void show(Integer i) {
+        System.out.println("Integer");
+    }
+
+    void show(int i) {
+        System.out.println("int");
+    }
+
+    public static void main(String[] args) {
+        Test t = new Test();
+        t.show(10);
+    }
+}
+⭐ The output is int because 10 is a primitive int and Java prefers an exact match method over autoboxing.
+If you want to call show(Integer) instead
+t.show(Integer.valueOf(10));
+
+int → primitive type
+Integer → reference type (wrapper class)
+
+5️⃣ Varargs vs Normal
+class Test {
+
+    void show(int i) {
+        System.out.println("int");
+    }
+
+    void show(int... i) {
+        System.out.println("varargs");
+    }
+
+    public static void main(String[] args) {
+        Test t = new Test();
+        t.show(10);
+    }
+} ⭐ The output is int because Java prefers a normal method over a varargs method during method overloading resolution.
+if say why not varargs method ?
+void show(int i)       // normal method
+void show(int... i)    // varargs method int... means it can accept 0 or more integers.
+
+6️⃣ Static Method Hiding
+class Parent {
+
+    static void show() {
+        System.out.println("Parent");
+    }
+}
+
+class Child extends Parent {
+
+    static void show() {
+        System.out.println("Child");
+    }
+
+    public static void main(String[] args) {
+
+        Parent p = new Child();
+        p.show();
+    }
+}
+⭐ In Java, static methods are not overridden, they are hidden.
+This is called method hiding.
+Static methods are resolved at compile time, not runtime.
+          Parent p = new Child();
+          p.show();
+Reference type = Parent
+Object type = Child
+Static methods are resolved using the reference type, so Parent.show() is called and the output is Parent.
+
+** Child p = new Parent();
+   ❌ No (Invalid)
+   Compilation error because a Parent object cannot be assigned to a Child reference.
+
+   👉 ❌ Compilation Error
+
+   class Parent {
+
+       static void show() {
+           System.out.println("Parent");
+       }
+   }
+
+   class Child extends Parent {
+
+       void show() {
+           System.out.println("Child");
+       }
+
+  ❌ Reason (one-line):
+   Cannot override a static method with a non-static method.
+
+   👉 ❌ Compilation Error
+   class Parent {
+
+          void show() {
+              System.out.println("Parent");
+          }
+      }
+
+      class Child extends Parent {
+
+          void show() {
+              System.out.println("Child");
+          }
+   ❌ Reason (one-line):
+   Cannot override a non-static method with a static method.
+
+7️⃣ Runtime Polymorphism
+class Parent {
+
+    void show() {
+        System.out.println("Parent");
+    }
+}
+
+class Child extends Parent {
+
+    void show() {
+        System.out.println("Child");
+    }
+
+    public static void main(String[] args) {
+
+        Parent p = new Child();
+        p.show();
+    }
+}
+Here show() is non-static, so method overriding happens.
+Java uses runtime polymorphism (dynamic binding), which means the object type decides which method runs.
+Reference type → Parent
+Object type → Child
+So Java calls Child's show() method. So the Final Output "Child"
+
+
+😄 let’s go with a tricky interview-level question 👇
+class Parent {
+
+    static void show() {
+        System.out.println("Parent static");
+    }
+
+    void display() {
+        System.out.println("Parent display");
+    }
+}
+
+class Child extends Parent {
+
+    static void show() {
+        System.out.println("Child static");
+    }
+
+    void display() {
+        System.out.println("Child display");
+    }
+}
+
+public class Test {
+    public static void main(String[] args) {
+
+        Parent p = new Child();
+
+        p.show();
+        p.display();
+    }
+}
+✅ Output:
+Parent static
+Child display
+🔹 Explanation
+1️⃣ p.show();
+
+show() is static
+Static methods → method hiding
+Resolved at compile time
+Depends on reference type (Parent)
+👉 Output: Parent static
+
+2️⃣ p.display();
+
+display() is non-static
+Non-static methods → method overriding
+Resolved at runtime
+Depends on object type (Child)
+👉 Output: Child display
+
+😄 now let’s go next level (very common tricky interview question) 👇
+
+🔹 Question
+class Parent {
+
+    static {
+        System.out.println("Parent static block");
+    }
+
+    {
+        System.out.println("Parent instance block");
+    }
+
+    Parent() {
+        System.out.println("Parent constructor");
+    }
+}
+
+class Child extends Parent {
+
+    static {
+        System.out.println("Child static block");
+    }
+
+    {
+        System.out.println("Child instance block");
+    }
+
+    Child() {
+        System.out.println("Child constructor");
+    }
+
+    public static void main(String[] args) {
+        Parent p = new Child();
+    }
+}
+🤔 Try to guess first…
+✅ Output:
+Parent static block
+Child static block
+Parent instance block
+Parent constructor
+Child instance block
+Child constructor
+🔹 Step-by-step flow
+1️⃣ Class loading (happens once)
+
+When JVM loads classes:
+Parent static block
+Child static block
+👉 Static blocks run first, only once, in parent → child order.
+
+2️⃣ Object creation → new Child()
+
+Now Java creates the object, and it always goes parent → child:
+👉 Parent part executes first:
+Parent instance block
+Parent constructor
+
+👉 Then Child part:
+
+Child instance block
+Child constructor
+
+8️⃣ Constructor Call
+class Test {
+
+    Test() {
+        System.out.println("Constructor");
+    }
+
+    public static void main(String[] args) {
+
+        Test t = new Test();
+    }
+}  So final Output Constructor
+
+** Constructor runs automatically when an object of the class is created.
+
+9️⃣ Static Block
+class Test {
+
+    static {
+        System.out.println("Static Block");
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Main Method");
+    }
+}  ** So final Output is Static Block ,Main Method
+
+ Reason 🔹
+           ** Static block executes first when the class is loaded into memory.
+           👉 “Static block runs first because it initializes class-level data when the class is loaded into memory.”
+            ** After that, the main() method executes.
+
+🔟 Multiple Static Blocks
+class Test {
+
+    static {
+        System.out.println("1");
+    }
+
+    static {
+        System.out.println("2");
+    }
+
+    public static void main(String[] args) {
+        System.out.println("3");
+    }
+} Final output: 1 2 3
+
+Reason : Static blocks execute in the order they appear when the class loads, and after that the main() method runs.
+
+⭐ class Test {
+
+    static {
+        System.out.println("1");
+    }
+
+    void move() {
+        System.out.println("Moving");
+    }
+
+    public static void main(String[] args) {
+        System.out.println("3");
+    }
+} So final output 1 3
+Reason
+
+Static block runs first when the class loads → prints 1
+move() method is never called
+Then main() runs → prints 3
+
+but if we wants to call move() method the we will create class Object  :-> Test t = new Test();
+                                                                                   t.move();
+
+[ public static void main(String[] args) {
+        System.out.println("3");
+        Test t = new Test();
+        t.move();]
+
+1️⃣1️⃣ Final Variable
+class Test {
+
+    public static void main(String[] args) {
+
+        final int x = 10;
+        x = 20;
+
+    }
+} ❌ Compilation Error
+🔴 Why?
+  final int x = 10;
+  x = 20;   // ❌ not allowed
+  👉 When a variable is declared as final, its value cannot be changed once assigned.
+  ✅ Ways to Fix It
+  ✔️ Option 1: Remove final
+  If you want to change the value:
+  int x = 10;
+  x = 20;   // ✅ allowed
+  ✔️ Option 2: Keep final but don’t reassign
+  final int x = 10;
+  // no reassignment
+  System.out.println(x);
+
+1️⃣2️⃣ String Immutability
+public class Test {
+
+    public static void main(String[] args) {
+
+        String s = "Hello";
+        s.concat(" World");
+
+        System.out.println(s);
+    }
+}
+
+1️⃣3️⃣ Correct String Example
+String s = "Hello";
+s = s.concat(" World");
+
+System.out.println(s);
+
+1️⃣4️⃣ == vs equals
+String s1 = new String("Java");
+String s2 = new String("Java");
+
+System.out.println(s1 == s2);
+System.out.println(s1.equals(s2));
+
+1️⃣5️⃣ String Pool
+String s1 = "Java";
+String s2 = "Java";
+
+System.out.println(s1 == s2);
+
+1️⃣6️⃣ Array Length
+int arr[] = new int[5];
+
+System.out.println(arr.length);
+
+1️⃣7️⃣ NullPointerException
+String s = null;
+
+System.out.println(s.length());
+
+1️⃣8️⃣ Finally Block
+try {
+    System.out.println("Try");
+} finally {
+    System.out.println("Finally");
+}
+
+1️⃣9️⃣ Finally with Return
+class Test {
+
+    static int test() {
+
+        try {
+            return 10;
+        } finally {
+            System.out.println("Finally");
+        }
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println(test());
+    }
+}
+
+2️⃣0️⃣ Interface Variable
+interface Test {
+
+    int x = 10;
+
+    public static void main(String[] args) {
+
+        x = 20;
+    }
+}

@@ -1,0 +1,197 @@
+1️⃣ HashMap without equals() and hashCode()
+import java.util.*;
+
+class Test {
+
+    int id;
+
+    Test(int id) {
+        this.id = id;
+    }
+
+    public static void main(String[] args) {
+
+        HashMap<Test, String> map = new HashMap<>();
+
+        Test t1 = new Test(1);
+        Test t2 = new Test(1);
+
+        map.put(t1, "Hello");
+
+        System.out.println(map.get(t2));
+    }
+}
+
+2️⃣ HashMap Same Bucket Trick
+class Test {
+
+    public int hashCode() {
+        return 1;
+    }
+
+    public static void main(String[] args) {
+
+        HashMap<Test, Integer> map = new HashMap<>();
+
+        map.put(new Test(), 10);
+        map.put(new Test(), 20);
+        map.put(new Test(), 30);
+
+        System.out.println(map);
+    }
+}
+
+3️⃣ String Pool Question
+public class Test {
+
+    public static void main(String[] args) {
+
+        String s1 = "Java";
+        String s2 = "Java";
+        String s3 = new String("Java");
+
+        System.out.println(s1 == s2);
+        System.out.println(s1 == s3);
+        System.out.println(s1.equals(s3));
+    }
+}
+
+4️⃣ Final vs Reference
+import java.util.*;
+
+public class Test {
+
+    public static void main(String[] args) {
+
+        final List<Integer> list = new ArrayList<>();
+
+        list.add(10);
+        list.add(20);
+
+        System.out.println(list);
+    }
+}
+
+5️⃣ Try Catch Finally Return
+public class Test {
+
+    static int test() {
+
+        try {
+            return 10;
+        } catch (Exception e) {
+            return 20;
+        } finally {
+            return 30;
+        }
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println(test());
+    }
+}
+
+6️⃣ Static Block Execution
+public class Test {
+
+    static {
+        System.out.println("Static Block");
+    }
+
+    Test() {
+        System.out.println("Constructor");
+    }
+
+    public static void main(String[] args) {
+
+        Test t1 = new Test();
+        Test t2 = new Test();
+    }
+}
+
+7️⃣ Class Loading Trick
+class Test {
+
+    static {
+        System.out.println("Loaded");
+    }
+
+}
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        Test t = null;
+    }
+}
+
+8️⃣ Integer Caching
+public class Test {
+
+    public static void main(String[] args) {
+
+        Integer a = 100;
+        Integer b = 100;
+
+        Integer x = 200;
+        Integer y = 200;
+
+        System.out.println(a == b);
+        System.out.println(x == y);
+    }
+}
+
+9️⃣ String Intern Trick
+public class Test {
+
+    public static void main(String[] args) {
+
+        String s1 = new String("Java");
+        String s2 = s1.intern();
+
+        String s3 = "Java";
+
+        System.out.println(s2 == s3);
+    }
+}
+
+
+🔟 HashMap Mutable Key Problem
+import java.util.*;
+
+class Test {
+
+    int id;
+
+    Test(int id) {
+        this.id = id;
+    }
+
+    public int hashCode() {
+        return id;
+    }
+
+    public boolean equals(Object o) {
+        Test t = (Test) o;
+        return this.id == t.id;
+    }
+
+}
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        HashMap<Test, String> map = new HashMap<>();
+
+        Test t1 = new Test(1);
+
+        map.put(t1, "Hello");
+
+        t1.id = 2;
+
+        System.out.println(map.get(t1));
+    }
+}
